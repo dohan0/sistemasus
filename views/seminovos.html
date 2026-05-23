@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Auditoria - SUS Digital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0e1a, #0d1b2a, #1a2744);
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: #f0a500; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links a {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        .page-header { text-align: center; padding: 60px 20px 40px; }
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            background: rgba(240,165,0,0.15);
+            border: 1px solid rgba(240,165,0,0.3);
+            color: #f0a500;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
+        .page-sub { color: rgba(255,255,255,0.45); font-size: 0.95rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            padding: 0 40px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.2s;
+        }
+        .card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+        .card-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .card-nome { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .card-info { color: rgba(255,255,255,0.45); font-size: 0.82rem; margin-bottom: 20px; }
+        .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .pros h4 { color: #4dd9ac; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .cons h4 { color: #ef9a9a; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .pros ul, .cons ul { list-style: none; }
+        .pros ul li, .cons ul li { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-bottom: 6px; line-height: 1.4; }
+        .pros ul li::before { content: '✓ '; color: #4dd9ac; font-weight: 700; }
+        .cons ul li::before { content: '✗ '; color: #ef9a9a; font-weight: 700; }
+        .tipo-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.55);
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">SUS<span>Digital</span></div>
+        <div class="nav-links">
+            <a href="/">Início</a>
+            <a href="/quemsou">Quem Sou</a>
+            <a href="/ofertas">Programas</a>
+            <a href="/novos">Novos Recursos</a>
+            <a href="/seminovos">Auditoria</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="badge">🔎 Gestão & Controle</div>
+        <h1>Auditoria de Unidades</h1>
+        <p class="page-sub">UBSs, UPAs e Hospitais — pontos fortes e gargalos operacionais</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <script>
+        const dados = __DADOS__;
+        const grid = document.getElementById('grid');
+
+        const tipoIcon = { "UBS": "🏠", "UPA": "🚑", "Hospital": "🏥", "Ambulatório": "🩺" };
+
+        dados.forEach(v => {
+            const icon = tipoIcon[v.tipo] || "🏥";
+            const pros = v.positivos.map(p => `<li>${p}</li>`).join('');
+            const cons = v.negativos.map(c => `<li>${c}</li>`).join('');
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="card-icon">${icon}</div>
+                    <div class="tipo-badge">${v.tipo}</div>
+                    <div class="card-nome">${v.nome}</div>
+                    <div class="card-info">📍 ${v.bairro}</div>
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>Pontos Fortes</h4>
+                            <ul>${pros}</ul>
+                        </div>
+                        <div class="cons">
+                            <h4>Gargalos</h4>
+                            <ul>${cons}</ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

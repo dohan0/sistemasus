@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "nome": "UBS Vila Nova",
+        "tipo": "UBS",
+        "bairro": "Vila Nova",
+        "positivos": ["Equipe de ESF completa", "Agenda online funcionando", "Alto índice de vacinação"],
+        "negativos": ["Falta de dentista há 3 meses", "Sala de espera com capacidade reduzida"]
+    },
+    {
+        "id": 2,
+        "nome": "UPA 24h Centro",
+        "tipo": "UPA",
+        "bairro": "Centro",
+        "positivos": ["Atendimento 24 horas ininterrupto", "Raio-X próprio e funcionando", "Média de espera abaixo de 1h"],
+        "negativos": ["Superlotação nos fins de semana", "Falta de leitos de observação pediátrica"]
+    },
+    {
+        "id": 3,
+        "nome": "Hospital Municipal São Lucas",
+        "tipo": "Hospital",
+        "bairro": "Zona Leste",
+        "positivos": ["CTI adulto com 20 leitos", "Cirurgias eletivas em dia", "Equipe de cardiologia completa"],
+        "negativos": ["Falta de anestesiologista nos plantões noturnos", "Sistema de prontuário eletrônico desatualizado"]
+    },
+    {
+        "id": 4,
+        "nome": "UBS Jardim Primavera",
+        "tipo": "UBS",
+        "bairro": "Jardim Primavera",
+        "positivos": ["Cobertura de 95% da área de abrangência", "Grupo de hipertensos e diabéticos ativo", "Farmácia bem abastecida"],
+        "negativos": ["Infiltrações na estrutura física", "Apenas 1 médico para 4.000 pacientes cadastrados"]
+    },
+    {
+        "id": 5,
+        "nome": "UPA Norte",
+        "tipo": "UPA",
+        "bairro": "Zona Norte",
+        "positivos": ["Laboratório de urgência próprio", "Protocolo de sepse implementado", "Boa comunicação com regulação de leitos"],
+        "negativos": ["Ausência de tomógrafo", "Filas externas sem cobertura para chuva"]
+    },
+    {
+        "id": 6,
+        "nome": "Centro de Especialidades Médicas",
+        "tipo": "Ambulatório",
+        "bairro": "Zona Sul",
+        "positivos": ["18 especialidades disponíveis", "Tempo médio de espera de 30 dias", "Telemedicina implantada"],
+        "negativos": ["Alta taxa de absenteísmo nas consultas", "Falta de dermatologista e reumatologista"]
+    }
+]

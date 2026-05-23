@@ -1,0 +1,8 @@
+[
+    { "id": 1, "nome": "Mutirão de Catarata", "categoria": "Cirurgia", "vagas": 120, "vagas_restantes": 34, "desconto": 0, "local": "Hospital das Clínicas", "data": "15/07/2025", "descricao": "Cirurgias de catarata gratuitas pelo SUS com equipe especializada." },
+    { "id": 2, "nome": "Vacinação Drive-Thru", "categoria": "Prevenção", "vagas": 500, "vagas_restantes": 210, "desconto": 0, "local": "UBS Central", "data": "20/06/2025", "descricao": "Campanha de vacinação contra gripe e COVID-19 sem sair do carro." },
+    { "id": 3, "nome": "Atendimento Odontológico Corujão", "categoria": "Odontologia", "vagas": 80, "vagas_restantes": 22, "desconto": 0, "local": "UPA Norte", "data": "Toda sexta-feira", "descricao": "Atendimento odontológico noturno para trabalhadores que não podem ir durante o dia." },
+    { "id": 4, "nome": "Rastreio de Câncer de Mama", "categoria": "Oncologia", "vagas": 200, "vagas_restantes": 67, "desconto": 0, "local": "Centro de Diagnóstico", "data": "01/07/2025", "descricao": "Mamografias gratuitas para mulheres entre 40 e 69 anos." },
+    { "id": 5, "nome": "Programa Saúde do Homem", "categoria": "Prevenção", "vagas": 150, "vagas_restantes": 88, "desconto": 0, "local": "UBS Leste", "data": "Junho/2025", "descricao": "Exames preventivos e consultas voltados à saúde masculina." },
+    { "id": 6, "nome": "Mutirão de Saúde Mental", "categoria": "Psicologia", "vagas": 60, "vagas_restantes": 15, "desconto": 0, "local": "CAPS Municipal", "data": "10/07/2025", "descricao": "Atendimentos psicológicos e psiquiátricos emergenciais com vagas limitadas." }
+]
